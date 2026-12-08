@@ -2,7 +2,7 @@
   "name": "redbison-tools",
   "displayName": "RedBison Dev Tools",
   "description": "Format JSON, decode a JWT, analyze a thread dump or a GC log, decode protobuf and 105 more developer tools, on the selection, without leaving the editor. 98 run offline.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "redbison",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -11,7 +11,7 @@
     "url": "https://github.com/redbison-dev/redbison-tools.git",
     "directory": "ide/vscode"
   },
-  "homepage": "https://redbison.dev",
+  "homepage": "https://redbison.dev/?utm_source=vscode&utm_medium=listing",
   "bugs": {
     "url": "https://github.com/redbison-dev/redbison-tools/issues"
   },

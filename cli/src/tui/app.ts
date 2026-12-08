@@ -22,6 +22,7 @@ import { runTool, RunError } from '../run';
 import { applyResult, extraTickMs, initialState, reduce, runCommand, tickExtra, type Effect, type Key, type State } from './state';
 import { pageSize, render, type Size } from './render';
 import { colourLevel, makeTheme, type Theme } from './theme';
+import { siteLink } from '../site-link';
 
 export type RunResult = { text: string; failed: boolean; ms: number };
 
@@ -73,7 +74,7 @@ export function createApp(deps: AppDeps): App {
         deps.quit();
         return;
       case 'open':
-        deps.open(effect.url);
+        deps.open(siteLink(effect.url));
         return;
       case 'copy': {
         const ok = deps.copy(effect.text);

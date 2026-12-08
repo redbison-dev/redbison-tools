@@ -8,6 +8,7 @@
 import { optionsFor, type ToolOption } from './options';
 import { TOOLS, type CliTool } from './catalog';
 import { EXAMPLES } from './examples';
+import { siteLink } from './site-link';
 
 const BIN = 'redbison';
 
@@ -72,7 +73,7 @@ export function toolHelp(tool: CliTool): string {
     tool.offline
       ? 'Runs on your machine. No network.'
       : 'Sends the input to redbison.dev to be processed. --offline refuses instead.',
-    `Online: ${tool.url}`,
+    `Online: ${siteLink(tool.url)}`,
   );
 
   return lines.join('\n');
@@ -137,7 +138,7 @@ export function overviewHelp(): string {
     `  ${BIN} hash --algorithm sha512 --encoding base64 hello`,
     `  ${BIN} sort-lines --order natural --file names.txt`,
     '',
-    'Docs: https://redbison.dev/cli',
+    `Docs: ${siteLink('https://redbison.dev/cli')}`,
   );
   return lines.join('\n');
 }

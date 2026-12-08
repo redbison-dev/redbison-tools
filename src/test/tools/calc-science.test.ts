@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { AWG_SIZES as AWG_SIZES_FOR_TABLE8 } from '@/lib/tools/calculators/science';
 import {
   solveOhm,
   seriesResistance,
@@ -371,5 +372,22 @@ describe('atomic weight table', () => {
     expect(ATOMIC_WEIGHTS.Cl.w).toBe(35.45);
     expect(ATOMIC_WEIGHTS.Ar.w).toBe(39.95);
     expect(ATOMIC_WEIGHTS.Tc.massNumber).toBe(true);
+  });
+});
+
+describe('AWG copper resistances: NEC Chapter 9 Table 8, stranded uncoated, 75 °C', () => {
+  // Michigan State University Electrical Tech Note 212, Table 212.1 ("stranded wire, dc
+  // resistance at 75 °C"), which reproduces Table 8: 18 AWG 7.95, 16 AWG 4.99, 14 AWG 3.14,
+  // 12 AWG 1.98, 10 AWG 1.24 ohm per 1,000 ft. 18 and 16 AWG were 8.08 and 5.08 (the solid
+  // coated column) until 2026-12-03.
+  it.each([
+    ['18awg', 7.95],
+    ['16awg', 4.99],
+    ['14awg', 3.14],
+    ['12awg', 1.98],
+    ['10awg', 1.24],
+  ])('%s is %s ohm/kft', (id, perKft) => {
+    const size = AWG_SIZES_FOR_TABLE8.find((s) => s.id === id)!;
+    expect(size.cu! * 304.8).toBeCloseTo(perKft, 6);
   });
 });

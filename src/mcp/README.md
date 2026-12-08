@@ -43,10 +43,10 @@ claude mcp add redbison-tools -- bun run /path/to/redbison-tools/src/mcp/server.
 
 **VS Code** (`.vscode/mcp.json`) uses a `"servers"` object and requires `"type": "stdio"`
 on the entry. Setup walkthroughs for every client, including Codex CLI and Gemini CLI, are
-in our guide: [How to Set Up MCP Servers in Claude, Cursor, VS Code, Codex and Gemini CLI](https://redbison.dev/blog/how-to-set-up-mcp-servers-in-ai-clients).
+in our guide: [How to Set Up MCP Servers in Claude, Cursor, VS Code, Codex and Gemini CLI](https://redbison.dev/blog/how-to-set-up-mcp-servers-in-ai-clients?utm_source=github&utm_medium=readme).
 
 Want to build your own server like this one from scratch? See
-[How to Build an MCP Server in TypeScript or Python](https://redbison.dev/blog/how-to-build-an-mcp-server).
+[How to Build an MCP Server in TypeScript or Python](https://redbison.dev/blog/how-to-build-an-mcp-server?utm_source=github&utm_medium=readme).
 
 ## Or use our hosted MCP server
 
@@ -55,7 +55,7 @@ many more (90+ tools, including every calculator via `run_calculator`), served o
 streamable HTTP:
 
 - **Endpoint:** `https://mcp.redbison.dev`
-- **Docs and live tool list:** [redbison.dev/mcp](https://redbison.dev/mcp) · [redbison.dev/ai](https://redbison.dev/ai)
+- **Docs and live tool list:** [redbison.dev/mcp](https://redbison.dev/mcp?utm_source=github&utm_medium=readme) · [redbison.dev/ai](https://redbison.dev/ai?utm_source=github&utm_medium=readme)
 
 ```sh
 claude mcp add --transport http redbison https://mcp.redbison.dev

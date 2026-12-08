@@ -7,7 +7,7 @@
 
 **116 free developer tools that run entirely in your browser** — JSON, regex, hashing,
 encoders, SQL, GraphQL, network utilities and more. This is the open-source core of
-[redbison.dev](https://redbison.dev).
+[redbison.dev](https://redbison.dev?utm_source=github&utm_medium=readme).
 
 ![RedBison Tools running locally: the home page headed "Safe, Browser-Only Online Developer Tools", with the tool search box, cyan category badges and the tools listed as cards with red icons](docs/local-home.png)
 
@@ -20,9 +20,9 @@ type ever leaves your machine. The running site documents the full privacy model
 including what lives in local storage and the complete list of network calls, on its
 /privacy page.
 
-The hosted version at **[redbison.dev](https://redbison.dev)** (also reachable via
+The hosted version at **[redbison.dev](https://redbison.dev?utm_source=github&utm_medium=readme)** (also reachable via
 redbison.tools) carries these same tools plus 500+ more calculators and converters,
-guides, multi-language versions and an [MCP server for AI assistants](https://redbison.dev/mcp).
+guides, multi-language versions and an [MCP server for AI assistants](https://redbison.dev/mcp?utm_source=github&utm_medium=readme).
 
 ## Why we open-sourced this
 
@@ -55,11 +55,11 @@ file, and a link to try it on the hosted site.
 
 ## About RedBison
 
-[RedBison](https://redbison.dev) is a serverless, browser-based collection of over
+[RedBison](https://redbison.dev?utm_source=github&utm_medium=readme) is a serverless, browser-based collection of over
 700 free developer utility tools, converters and specialized calculators, built for
 speed and privacy. The browser tools execute entirely client-side on your device, so
 generating keys, converting formats or manipulating JSON keeps your data on your screen.
-The [MCP endpoint for AI assistants](https://redbison.dev/mcp) and the CLI's
+The [MCP endpoint for AI assistants](https://redbison.dev/mcp?utm_source=github&utm_medium=readme) and the CLI's
 server-backed commands process their input on the server without storing it, and record
 only which tool ran, how long it took, whether it worked and the client's user-agent
 string, for usage counts.
@@ -180,9 +180,9 @@ or in Claude Desktop's `claude_desktop_config.json`:
 Full documentation — every tool with its arguments and examples, registration snippets
 for each client, and how to add a tool — is in [src/mcp/README.md](src/mcp/README.md).
 Prefer zero setup? Use our hosted MCP server instead: endpoint `https://mcp.redbison.dev`
-(90+ tools, docs at [redbison.dev/mcp](https://redbison.dev/mcp)). Guides:
-[setting up MCP servers in AI clients](https://redbison.dev/blog/how-to-set-up-mcp-servers-in-ai-clients) ·
-[building your own MCP server](https://redbison.dev/blog/how-to-build-an-mcp-server).
+(90+ tools, docs at [redbison.dev/mcp](https://redbison.dev/mcp?utm_source=github&utm_medium=readme)). Guides:
+[setting up MCP servers in AI clients](https://redbison.dev/blog/how-to-set-up-mcp-servers-in-ai-clients?utm_source=github&utm_medium=readme) ·
+[building your own MCP server](https://redbison.dev/blog/how-to-build-an-mcp-server?utm_source=github&utm_medium=readme).
 
 ## Tests and coverage
 

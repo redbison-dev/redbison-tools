@@ -35,7 +35,7 @@ bun run test
   right to license — no copied proprietary code.
 - **Attribution:** contributors appear in git history and GitHub's contributor
   graph. Accepted tool fixes are periodically synced to the hosted site at
-  [redbison.dev](https://redbison.dev), so your fix helps both versions.
+  [redbison.dev](https://redbison.dev?utm_source=github&utm_medium=readme), so your fix helps both versions.
 - **Conduct:** be respectful and assume good faith; see
   [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Maintainers may close issues or PRs
   that don't follow it.
@@ -90,5 +90,5 @@ findings use GitHub's private vulnerability reporting.
 
 ## Relationship to redbison.dev
 
-This repo is the open-source core of [redbison.dev](https://redbison.dev); tool fixes
+This repo is the open-source core of [redbison.dev](https://redbison.dev?utm_source=github&utm_medium=readme); tool fixes
 merged here are periodically synced with the hosted version, so your fix helps both.

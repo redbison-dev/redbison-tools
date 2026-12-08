@@ -169,6 +169,11 @@ describe('dns-lookup', () => {
     ['  Example.COM. ', 'example.com'],
     ['https://www.example.com/path?q=1', 'www.example.com'],
     ['http://example.com:8080', 'example.com'],
+    ['example.com:8080', 'example.com'],
+    // WHATWG URL: a backslash ends the host in http(s) URLs, and userinfo runs to the last @.
+    ['https://evil.test\\@northwindbank.example/', 'evil.test'],
+    ['https://a@b@evil.test/', 'evil.test'],
+    ['https://user:pass@Example.com:8443/x', 'example.com'],
   ])('normalises %s', (input, out) => expect(normalizeDomainInput(input)).toBe(out));
   it('rejects things that are not hostnames', () => {
     expect(normalizeDomainInput('')).toBeNull();

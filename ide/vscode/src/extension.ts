@@ -16,6 +16,7 @@ import { TOOLS, LINKS, type CatalogTool } from './catalog';
 import { runLocal, LocalToolError } from './local';
 import { callTool, McpError } from './mcp';
 import { checkSize, TooLargeError } from './limits';
+import { siteLink } from './siteLink';
 
 const OPEN_PAGE = 'Open on redbison.dev';
 
@@ -177,7 +178,7 @@ async function run(tool: CatalogTool, preset: Record<string, unknown> = {}) {
     // notification is dismissed, which in a test harness is forever and for a
     // reader means the progress state never clears after a failure.
     void vscode.window.showErrorMessage(`${tool.title}: ${message}`, OPEN_PAGE).then((choice) => {
-      if (choice === OPEN_PAGE) void vscode.env.openExternal(vscode.Uri.parse(tool.url));
+      if (choice === OPEN_PAGE) void vscode.env.openExternal(vscode.Uri.parse(siteLink(tool.url)));
     });
     return;
   }
@@ -274,7 +275,7 @@ async function browseDocs(context: vscode.ExtensionContext) {
 
   const markdown = await loadDoc(context, picked.tool.id);
   if (!markdown) {
-    void vscode.env.openExternal(vscode.Uri.parse(picked.tool.url));
+    void vscode.env.openExternal(vscode.Uri.parse(siteLink(picked.tool.url)));
     return;
   }
   const doc = await vscode.workspace.openTextDocument({ content: markdown, language: 'markdown' });

@@ -28,6 +28,7 @@ import {
 import { plain, type Paint, type Theme } from './theme';
 import { extraById, EXTRA_ROWS } from './extras';
 import { MENU_ROWS } from './extras/menu';
+import { siteLink } from '../site-link';
 
 export type Size = { width: number; height: number };
 
@@ -728,7 +729,7 @@ function helpLines(theme: Theme): Doc[] {
   lines.push([{ text: '    redbison json-format --indent 4 @data.json', paint: theme.ok }]);
   lines.push([{ text: '    redbison --list | grep local', paint: theme.ok }]);
   lines.push([{ text: '' }]);
-  lines.push([{ text: '  Docs: https://redbison.dev/cli', paint: theme.docVal }]);
+  lines.push([{ text: `  Docs: ${siteLink('https://redbison.dev/cli')}`, paint: theme.docVal }]);
   return lines;
 }
 

@@ -1,11 +1,18 @@
 import { useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-/** Query string for `params`, skipping empty values and zeros (same rules the tools have always used). */
-export const buildSearch = (params: Record<string, string | number>): string => {
+/**
+ * Query string for `params`, skipping empty values and zeros (same rules the
+ * tools have always used). `keepEmpty` keeps them: useCalculatorParams only
+ * passes values that differ from the tool's defaults, so a 0 or a cleared
+ * field there is the visitor's answer, and dropping it made a shared link
+ * reopen with the default instead.
+ */
+export const buildSearch = (params: Record<string, string | number>, { keepEmpty = false }: { keepEmpty?: boolean } = {}): string => {
   const searchParams = new URLSearchParams();
   Object.entries(params).forEach(([key, value]) => {
-    if (value !== null && value !== undefined && value !== '' && value !== 0) {
+    if (value === null || value === undefined) return;
+    if (keepEmpty || (value !== '' && value !== 0)) {
       searchParams.set(key, String(value));
     }
   });
@@ -30,9 +37,9 @@ export const useUrlParams = () => {
   const getUrlParams = useCallback(() => new URLSearchParams(locationRef.current.search), []);
 
   const updateUrlParams = useCallback(
-    (params: Record<string, string | number>) => {
+    (params: Record<string, string | number>, options?: { keepEmpty?: boolean }) => {
       const { pathname, search } = locationRef.current;
-      const nextSearch = buildSearch(params);
+      const nextSearch = buildSearch(params, options);
       if (nextSearch === search) return;
       navigate(`${pathname}${nextSearch}`, { replace: true });
     },

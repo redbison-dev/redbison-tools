@@ -1,6 +1,6 @@
 # redbison
 
-The [redbison.dev](https://redbison.dev) tools in your terminal. 120 developer utilities, 109 of
+The [redbison.dev](https://redbison.dev?utm_source=cli&utm_medium=readme) tools in your terminal. 120 developer utilities, 109 of
 them never touching the network.
 
 ```console
@@ -11,8 +11,8 @@ $ echo '{"b":1,"a":2}' | redbison json-format
 }
 ```
 
-The same tools as [redbison.dev](https://redbison.dev) and the [VS Code and JetBrains
-plugins](https://redbison.dev/plugins), reading standard input and writing standard output so
+The same tools as [redbison.dev](https://redbison.dev?utm_source=cli&utm_medium=readme) and the [VS Code and JetBrains
+plugins](https://redbison.dev/plugins?utm_source=cli&utm_medium=readme), reading standard input and writing standard output so
 they compose with everything else you already use.
 
 ## Install
@@ -59,7 +59,7 @@ Run `redbison` with nothing after it and you get a full-screen picker:
  Showing:   all tools [2]          <2> Text                       ███  ███  █  █ ███   █   ███  █  █ █ ██
  Filter:    /b64                   <3> Encoding and hashing       █ █  █    █  █ █  █  █      █ █  █ █  █     █
  Offline:   off                    <4> Formatters                 █  █ █    █  █ █  █  █      █ █  █ █  █   █▀█ █▀█ █ █
- Version:   0.4.0                  <f> categories & extras        █  █ ████ ███  ███  ███  ███  ███  █  █ ▄ █▄█ ▀█▄ ▀▄▀
+ Version:   0.4.1                  <f> categories & extras        █  █ ████ ███  ███  ███  ███  ███  █  █ ▄ █▄█ ▀█▄ ▀▄▀
 
 ┌─ Tools(all)[2] /b64 ─────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ NAME                   CATEGORY              WHAT IT DOES                                                            │
@@ -124,7 +124,7 @@ Everything here runs on your machine; none of the extras ever touch the network.
 ### Finding a tool by what it does
 
 The names are no help if you do not already know them, so `search` matches the same keywords
-the search box on [redbison.dev](https://redbison.dev) matches:
+the search box on [redbison.dev](https://redbison.dev?utm_source=cli&utm_medium=readme) matches:
 
 ```console
 $ redbison search unix timestamp
@@ -253,7 +253,7 @@ Example:
   548590114f517e1198b39913e4bb9b0f0cde7ebafc76cf853b5b9597bb9bf902
 
 Runs on your machine. No network.
-Online: https://redbison.dev/hash-generator
+Online: https://redbison.dev/hash-generator?utm_source=cli&utm_medium=app
 ```
 
 ### Options
@@ -356,9 +356,9 @@ redbison hash --algorithm sha512 --file release.tar.gz | pbcopy
 
 ## Everything else
 
-- The tools online: [redbison.dev](https://redbison.dev)
-- In your editor: [redbison.dev/plugins](https://redbison.dev/plugins)
-- For AI assistants over MCP: [redbison.dev/ai](https://redbison.dev/ai)
+- The tools online: [redbison.dev](https://redbison.dev?utm_source=cli&utm_medium=readme)
+- In your editor: [redbison.dev/plugins](https://redbison.dev/plugins?utm_source=cli&utm_medium=readme)
+- For AI assistants over MCP: [redbison.dev/ai](https://redbison.dev/ai?utm_source=cli&utm_medium=readme)
 - Source: [github.com/redbison-dev/redbison-tools](https://github.com/redbison-dev/redbison-tools)
 
 MIT licensed.

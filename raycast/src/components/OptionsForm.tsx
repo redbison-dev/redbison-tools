@@ -13,6 +13,7 @@ import {
 } from "../lib/utilities";
 import type { Input } from "../lib/input";
 import { ResultView } from "./ResultView";
+import { siteLink } from "../lib/site-link";
 
 const INPUT_FIELD = "__input";
 
@@ -112,7 +113,7 @@ export function OptionsForm({
       actions={
         <ActionPanel>
           <Action.SubmitForm title={u.generates ? "Generate" : "Run"} icon={Icon.Play} onSubmit={submit} />
-          <Action.OpenInBrowser title="Open on RedBison" url={u.url} />
+          <Action.OpenInBrowser title="Open on RedBison" url={siteLink(u.url)} />
         </ActionPanel>
       }
     >

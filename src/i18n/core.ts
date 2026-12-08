@@ -50,6 +50,27 @@ export function subscribeCatalogs(listener: () => void): () => void {
 }
 export const catalogVersion = (): number => version;
 
+/**
+ * How a missing catalog gets fetched. The fetching itself (src/i18n/load.ts,
+ * one dynamic import per language) registers here instead of being imported
+ * by the hooks in index.tsx, and that direction matters for the build: a
+ * module holding dynamic imports carries the hashed file name of every chunk
+ * it can load, so whatever imports it is renamed whenever any of those chunks
+ * changes. `useT` is imported by ~740 tool chunks; while it imported load.ts
+ * they all sat downstream of the entry chunk and about 1,215 of 2,927 script
+ * files were renamed on every deploy (measured 2026-12-07). main.tsx imports
+ * load.ts before anything renders, so in the browser a loader is always set.
+ * Without one (unit tests, Node) the request resolves and nothing loads,
+ * which is what those callers want: they register catalogs directly.
+ */
+let catalogLoader: ((code: string) => Promise<void>) | null = null;
+export function setCatalogLoader(loader: (code: string) => Promise<void>): void {
+  catalogLoader = loader;
+}
+export function requestCatalog(code: string): Promise<void> {
+  return catalogLoader ? catalogLoader(code) : Promise.resolve();
+}
+
 /** True for a locale whose interface comes from a catalog (every language except English). */
 export function needsCatalog(locale: string | null | undefined): locale is LocaleCode {
   if (!locale || locale === PSEUDO_LOCALE) return false;

@@ -1,6 +1,6 @@
 {
   "name": "@redbison/cli",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "The redbison.dev tools in your terminal: 120 developer utilities with a full-screen picker, 109 of which never touch the network.",
   "keywords": [
     "cli",
@@ -12,7 +12,7 @@
     "developer-tools",
     "offline"
   ],
-  "homepage": "https://redbison.dev/cli",
+  "homepage": "https://redbison.dev/cli?utm_source=cli&utm_medium=listing",
   "bugs": {
     "url": "https://redbison.dev/contact"
   },

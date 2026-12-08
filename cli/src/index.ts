@@ -17,6 +17,7 @@ import { overviewHelp, toolHelp, listPlain, searchHelp } from './help';
 import { formatHits, searchTools } from './search';
 import { runTool, RunError } from './run';
 import { runExtrasCommand } from './extrasCommands';
+import { siteLink } from './site-link';
 
 /*
  * Read from the manifest rather than written twice. A hand-kept copy went
@@ -149,7 +150,7 @@ export async function main(argv: string[], opts: { tty?: boolean } = {}): Promis
     if (!hits.length) {
       process.stderr.write(
         `Nothing in the ${TOOLS.length} command line tools matches "${query}".\n` +
-          `redbison.dev carries many more: https://redbison.dev/all-tools\n`,
+          `redbison.dev carries many more: ${siteLink('https://redbison.dev/all-tools')}\n`,
       );
       return 1;
     }

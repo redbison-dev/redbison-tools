@@ -43,7 +43,7 @@ Base64, URL and HTML encoding, JWT decode, UUIDs, passwords, case conversion,
 line operations, number bases, epoch conversion, regex testing, HTTP status
 and MIME lookups and more. The palette marks the rest with a cloud.
 
-The other thirty-five call [redbison.dev](https://redbison.dev)'s public
+The other thirty-five call [redbison.dev](https://redbison.dev?utm_source=vscode&utm_medium=readme)'s public
 endpoint, because they need a library too large to ship inside an editor
 extension — the zxcvbn dictionaries, ajv, js-beautify, a cron parser. It is
 the same code the website runs, so there is one implementation and a fix on
@@ -61,12 +61,12 @@ string. The ninety-eight offline commands send nothing at all.
 
 - **Terminal**: the same tools, 120 of them, as a CLI:
   `npm install -g @redbison/cli`, then `redbison` or `rb`.
-  [redbison.dev/cli](https://redbison.dev/cli)
+  [redbison.dev/cli](https://redbison.dev/cli?utm_source=vscode&utm_medium=readme)
 - **JetBrains** — the same list, generated from the same source, so a tool is
   never in one editor and missing from the other.
 - **The web** — every command can open its full tool page in a browser; some
   are better with a UI than a one-shot answer.
-  700+ free tools at [redbison.dev](https://redbison.dev).
+  700+ free tools at [redbison.dev](https://redbison.dev?utm_source=vscode&utm_medium=readme).
 
 ## Open source
 

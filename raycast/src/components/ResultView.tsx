@@ -15,6 +15,7 @@ import {
 import type { Input } from "../lib/input";
 import { shortcut } from "../lib/shortcuts";
 import { OptionsForm } from "./OptionsForm";
+import { siteLink } from "../lib/site-link";
 
 type Outcome = { ok: true; output: string } | { ok: false; message: string };
 
@@ -95,7 +96,7 @@ export function ResultView({ utility: u, input, options }: { utility: Utility; i
               shortcut={shortcut("e")}
               target={<OptionsForm utility={u} input={input} initialOptions={options} />}
             />
-            <Action.OpenInBrowser title="Open on RedBison" url={u.url} shortcut={shortcut("o")} />
+            <Action.OpenInBrowser title="Open on RedBison" url={siteLink(u.url)} shortcut={shortcut("o")} />
             <Action.CopyToClipboard
               title="Copy CLI Command"
               icon={Icon.Terminal}

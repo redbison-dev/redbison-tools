@@ -2,7 +2,8 @@
  * Validating a five-field cron expression, with no cron library.
  *
  * Checks the shape and the ranges: `*`, `N`, `N-M`, `*​/N` and `N/M` within
- * each field's bounds. It does not work out when the job would next run,
+ * each field's bounds, with three-letter names in the month and day-of-week
+ * fields. It does not work out when the job would next run,
  * which is what cron-parser is for and why the builder stays on the server.
  *
  * Day-of-week runs 0-7 because both 0 and 7 mean Sunday in the Vixie cron
@@ -16,7 +17,24 @@ export const CRON_FIELDS: { label: string; min: number; max: number }[] = [
   { label: 'day-of-week', min: 0, max: 7 },
 ];
 
-function validateField(field: string, min: number, max: number): string | null {
+/*
+ * Names, as crontab(5) has them (cronie; man7.org/linux/man-pages/man5/crontab.5.html):
+ * "Names can also be used for the 'month' and 'day of week' fields. Use the
+ * first three letters of the particular day or month (case does not matter).
+ * Ranges and lists of names are allowed." Without this, `0 9 * * MON-FRI`
+ * was reported invalid, which is wrong for the cron most systems run.
+ */
+const MONTH_NAMES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const DAY_NAMES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+/** The number a field value stands for: digits, or a name where the field has names. */
+function fieldNumber(text: string, names: string[] | undefined, offset: number): number | null {
+  if (/^\d+$/.test(text)) return Number(text);
+  const i = names ? names.indexOf(text.toLowerCase()) : -1;
+  return i < 0 ? null : i + offset;
+}
+
+function validateField(field: string, min: number, max: number, names?: string[]): string | null {
   for (const part of field.split(',')) {
     if (part === '*') continue;
     const stepMatch = part.match(/^(.*)\/(\d+)$/);
@@ -24,15 +42,16 @@ function validateField(field: string, min: number, max: number): string | null {
     const step = stepMatch ? Number(stepMatch[2]) : null;
     if (step !== null && (step < 1 || step > max)) return `invalid step "${part}"`;
     if (body === '*' || body === '') continue;
-    const rangeMatch = body.match(/^(\d+)-(\d+)$/);
+    const rangeMatch = body.match(/^([A-Za-z]+|\d+)-([A-Za-z]+|\d+)$/);
     if (rangeMatch) {
-      const a = Number(rangeMatch[1]);
-      const b = Number(rangeMatch[2]);
+      const a = fieldNumber(rangeMatch[1], names, min);
+      const b = fieldNumber(rangeMatch[2], names, min);
+      if (a === null || b === null) return `unrecognized "${part}"`;
       if (a < min || b > max || a > b) return `range out of bounds "${part}"`;
       continue;
     }
-    if (!/^\d+$/.test(body)) return `unrecognized "${part}"`;
-    const n = Number(body);
+    const n = fieldNumber(body, names, min);
+    if (n === null) return `unrecognized "${part}"`;
     if (n < min || n > max) return `value ${n} out of range for field (${min}-${max})`;
   }
   return null;
@@ -54,7 +73,7 @@ export function validateCron(expression: string): CronCheck {
 
   const errors: string[] = [];
   parts.forEach((p, i) => {
-    const e = validateField(p, CRON_FIELDS[i].min, CRON_FIELDS[i].max);
+    const e = validateField(p, CRON_FIELDS[i].min, CRON_FIELDS[i].max, i === 3 ? MONTH_NAMES : i === 4 ? DAY_NAMES : undefined);
     if (e) errors.push(`field ${i + 1}: ${e}`);
   });
   if (errors.length > 0) return { valid: false, errors };

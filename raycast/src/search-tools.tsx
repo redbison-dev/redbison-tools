@@ -10,6 +10,7 @@ import {
   type SiteTool,
 } from "./lib/site-tools";
 import { shortcut } from "./lib/shortcuts";
+import { siteLink } from "./lib/site-link";
 
 const ALL = "all";
 
@@ -53,7 +54,7 @@ export default function SearchTools() {
         description="Try fewer words, or search redbison.dev directly."
         actions={
           <ActionPanel>
-            <Action.OpenInBrowser title="Open RedBison" url="https://redbison.dev" />
+            <Action.OpenInBrowser title="Open RedBison" url={siteLink("https://redbison.dev")} />
           </ActionPanel>
         }
       />
@@ -74,7 +75,7 @@ function ToolItem({ tool }: { tool: SiteTool }) {
       actions={
         <ActionPanel>
           <ActionPanel.Section>
-            <Action.OpenInBrowser title="Open in Browser" url={tool.url} />
+            <Action.OpenInBrowser title="Open in Browser" url={siteLink(tool.url)} />
             <Action.CopyToClipboard title="Copy URL" content={tool.url} />
             <Action.CopyToClipboard
               title="Copy Markdown Link"
@@ -84,7 +85,12 @@ function ToolItem({ tool }: { tool: SiteTool }) {
           </ActionPanel.Section>
           {tool.guide ? (
             <ActionPanel.Section>
-              <Action.OpenInBrowser title="Open Guide" icon={Icon.Book} url={tool.guide} shortcut={shortcut("g")} />
+              <Action.OpenInBrowser
+                title="Open Guide"
+                icon={Icon.Book}
+                url={siteLink(tool.guide)}
+                shortcut={shortcut("g")}
+              />
             </ActionPanel.Section>
           ) : null}
         </ActionPanel>

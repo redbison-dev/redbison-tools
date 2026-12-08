@@ -282,10 +282,13 @@ const CMIL_TO_MM2 = 0.0005067075;
 /**
  * NEC (NFPA 70) Chapter 9, Table 8: DC resistance at 75 °C, ohms per 1,000 ft,
  * stranded uncoated copper and aluminium. [label, circular mils, Cu, Al]
+ * 18 and 16 AWG were 8.08 and 5.08 until 2026-12-03, the solid coated column; the
+ * stranded uncoated values (7.95, 4.99) are confirmed in Michigan State University
+ * Electrical Tech Note 212, Table 212.1, which reproduces Table 8.
  */
 const NEC_TABLE8: [string, number, number, number | undefined][] = [
-  ['18 AWG', 1620, 8.08, undefined],
-  ['16 AWG', 2580, 5.08, undefined],
+  ['18 AWG', 1620, 7.95, undefined],
+  ['16 AWG', 2580, 4.99, undefined],
   ['14 AWG', 4110, 3.14, undefined],
   ['12 AWG', 6530, 1.98, 3.25],
   ['10 AWG', 10380, 1.24, 2.04],

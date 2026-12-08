@@ -1,0 +1,88 @@
+{
+ "source": "GitHub REST API POST /markdown (mode: markdown), rendered 2026-12-03; ids are the id attributes of each heading with the user-content- prefix removed, null where GitHub gave the heading no id.",
+ "documents": [
+  {
+   "markdown": "# Example headings\n\n## Sample Section\n\n## This'll be a _Helpful_ Section About the Greek Letter Θ!\n\n## This heading is not unique in the file\n\n## This heading is not unique in the file\n\n## This heading is not unique in the file-1\n\n## 😄 emoji\n\n## :tada: Release notes :rocket:\n\n## Install `npm i -g foo@2.0`\n\n## See [the API](https://example.com/api) docs\n\n## Привет non-latin 你好\n\n## C++ & C# / .NET 8.0\n\n## Q&A: what's new?\n\n##   Leading   and  double  spaces  \n\n## Über café naïve ÉCOLE\n\n## foo_bar baz-qux\n\n## <span>HTML</span> inside\n\n## Ünïcödé — dash – en\n\n## Café\n\n## Cafe&#769;\n\nSetext heading\n--------------\n\n## ![logo](x.png) With image\n\n## Step 1. Install\n",
+   "ids": [
+    "example-headings",
+    "sample-section",
+    "thisll-be-a-helpful-section-about-the-greek-letter-θ",
+    "this-heading-is-not-unique-in-the-file",
+    "this-heading-is-not-unique-in-the-file-1",
+    "this-heading-is-not-unique-in-the-file-1-1",
+    "-emoji",
+    "tada-release-notes-rocket",
+    "install-npm-i--g-foo20",
+    "see-the-api-docs",
+    "привет-non-latin-你好",
+    "c--c--net-80",
+    "qa-whats-new",
+    "leading---and--double--spaces",
+    "über-café-naïve-école",
+    "foo_bar-baz-qux",
+    "html-inside",
+    "ünïcödé--dash--en",
+    "café",
+    "café",
+    "setext-heading",
+    "-with-image",
+    "step-1-install"
+   ]
+  },
+  {
+   "markdown": "Multi line\nsetext title\n============\n\nHard\\\nbreak\n-----\n\n> ## Quoted heading\n\n- ## Heading in list\n\n## Fish &amp; Chips &copy; 2024\n\n## 👩‍💻 Developer docs\n\n## Setup <!-- omit in toc -->\n\n## Notes[^1]\n\n## ~~Old~~ New API\n\n## [`fetch()` options](https://x.y)\n\n## ???\n\n## ???\n\n## 2.0\n\n#\n\n## Ünïcödé\n\n## ÜNÏCÖDÉ\n\n## İstanbul ǅ ΣΑΣ\n\n## tab\tinside\n\n[^1]: x\n",
+   "ids": [
+    "multi-linesetext-title",
+    "hardbreak",
+    "quoted-heading",
+    "heading-in-list",
+    "fish--chips--2024",
+    "‍-developer-docs",
+    "setup-",
+    "notes1",
+    "old-new-api",
+    "fetch-options",
+    null,
+    "-1",
+    "20",
+    null,
+    "ünïcödé",
+    "ünïcödé-1",
+    "i̇stanbul-ǆ-σασ",
+    "tabinside"
+   ]
+  },
+  {
+   "markdown": "#\n\n## ???\n\n## -\n\n## ❤️ Love\n\n## 1️⃣ One\n\n## `code`\n\n## Notes [^b] and [^a]\n\n## A_B-C\n\n## Ⅻ ½ ² ٣\n\n## [^zz]\n\n[^a]: a\n[^b]: b\n",
+   "ids": [
+    null,
+    null,
+    "-",
+    "️-love",
+    "1️⃣-one",
+    "code",
+    "notes-1-and-2",
+    "a_b-c",
+    "ⅻ---٣",
+    "zz"
+   ]
+  },
+  {
+   "markdown": "## foo\n\n## foo-1\n\n## foo\n\n## foo\n\n## a-1\n\n## a\n\n## a\n\n## a-1\n\n## Zw‌nj\n\n## ΣΑΣ σας\n\n## ![alt text](x.png)\n\n## Price: $5 + 10% off!\n",
+   "ids": [
+    "foo",
+    "foo-1",
+    "foo-2",
+    "foo-3",
+    "a-1",
+    "a",
+    "a-2",
+    "a-1-1",
+    "zw‌nj",
+    "σασ-σας",
+    null,
+    "price-5--10-off"
+   ]
+  }
+ ]
+}
